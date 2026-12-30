@@ -67,6 +67,10 @@ var providers = []provider{
 		Env:   []string{"AZURE_OPENAI_API_KEY", "AZURE_OPENAI_ENDPOINT", "AZURE_OPENAI_DEPLOYMENT", "AZURE_OPENAI_DEPLOYMENT_NAME"},
 		Hosts: []string{`[a-z0-9-]+\.openai\.azure\.com`, `[a-z0-9-]+\.services\.ai\.azure\.com`, `[a-z0-9-]+\.cognitiveservices\.azure\.com`},
 		Calls: []string{`\b(?:Async)?AzureOpenAI\(`, `\bAzureChatOpenAI\(`, `\b(?:openai\.)?DefaultAzureConfig\(`, `\bAzureOpenAIEmbeddings\(`, `\bAzureOpenAIChatCompletionClient\(`, `\bAzure(?:Chat|Text)(?:Completion|Embedding)\(`, `\bnew AzureOpenAIClient\(`, `\bcreateAzure\(`, `\bAzureAI(?:Embeddings|ChatCompletions)Model\(`, skConnector("AzureOpenAI")}},
+	{ID: "azure-translator", Name: "Azure Translator", Kind: "llm",
+		Py:    []string{"azure.ai.translation.text"},
+		NPM:   []string{"@azure-rest/ai-translation-text"},
+		Hosts: []string{`api\.cognitive\.microsofttranslator\.com`}},
 	{ID: "anthropic", Name: "Anthropic", Kind: "llm",
 		Py: []string{"anthropic", "langchain_anthropic", "llama_index.llms.anthropic", "claude_agent_sdk"},
 		// claude_agent_sdk / @anthropic-ai/claude-agent-sdk: the Claude Agent SDK runs
