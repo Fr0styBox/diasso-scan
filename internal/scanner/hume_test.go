@@ -18,8 +18,8 @@ const client = new HumeClient();
 }
 
 func TestHumeAlternateSDK(t *testing.T) {
-	inv, _ := scanTree(t, map[string]string{"app.py": `from hume_expression_measurement import HumeClient
-client = HumeClient(api_key=key)
+	inv, _ := scanTree(t, map[string]string{"app.py": `from hume_expression_measurement import ExpressionMeasurementClient
+client = ExpressionMeasurementClient(api_key=key)
 `})
 	wantTiers(t, inv, map[string]string{"hume": TierCalled})
 }

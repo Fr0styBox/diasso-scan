@@ -72,6 +72,7 @@ This table is generated from the rule table in `internal/scanner/rules.go`, and 
 | HeyGen | Model, speech and document APIs |
 | Higgsfield | Model, speech and document APIs |
 | Hugging Face Inference | Model, speech and document APIs |
+| Hume AI | Model, speech and document APIs |
 | Hyperbolic | Model, speech and document APIs |
 | IBM watsonx.ai | Model, speech and document APIs |
 | iFlytek Spark | Model, speech and document APIs |
@@ -105,6 +106,7 @@ This table is generated from the rule table in `internal/scanner/rules.go`, and 
 | Perplexity | Model, speech and document APIs |
 | Portkey | Model, speech and document APIs |
 | PPIO (gateway) | Model, speech and document APIs |
+| Reducto | Model, speech and document APIs |
 | Replicate | Model, speech and document APIs |
 | Requesty (gateway) | Model, speech and document APIs |
 | Retell AI | Model, speech and document APIs |
@@ -170,6 +172,7 @@ This table is generated from the rule table in `internal/scanner/rules.go`, and 
 | Serply (search API) | Web search and scraping APIs |
 | SpecStream (search API) | Web search and scraping APIs |
 | Spider (crawl API) | Web search and scraping APIs |
+| Steel | Web search and scraping APIs |
 | Tavily (search API) | Web search and scraping APIs |
 | Tencent Cloud Web Search API (Yuanbao) | Web search and scraping APIs |
 | TinyFish (search and fetch API) | Web search and scraping APIs |
