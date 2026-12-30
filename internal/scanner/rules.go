@@ -277,6 +277,7 @@ var providers = []provider{
 		NPM: []string{"llama-cloud-services", "@llamaindex/cloud", "llama-parse", "@llamaindex/llama-cloud"}, Env: []string{"LLAMA_CLOUD_API_KEY"},
 		Hosts: []string{`api\.cloud(?:\.(eu))?\.llamaindex\.ai`}, Calls: []string{`\bLlamaParse\(`, `\bLlamaExtract\(`, `\bLlamaCloudIndex[.(]`, `\bllamacloud\.NewClient\(`},
 		Note: "Hosted by LlamaIndex, Inc.: receives the documents you parse, extract or index."},
+	{ID: "hume", Name: "Hume AI", Kind: "llm", Py: []string{"hume_audio_decisions", "hume_expression_measurement"}, Pip: []string{"hume-audio-decisions", "hume-expression-measurement"}, NPM: []string{"@humeai/audio-decisions", "@humeai/expression-measurement-node"}, Env: []string{"HUME_API_KEY"}, Hosts: []string{`api(?:\.cloud)?\.hume\.ai`}},
 	{ID: "cartesia", Name: "Cartesia", Kind: "llm", Py: []string{"cartesia"}, NPM: []string{"@cartesia/cartesia-js", "@ai-sdk/cartesia"},
 		Env: []string{"CARTESIA_API_KEY"}, Hosts: []string{`api\.cartesia\.ai`}, Calls: []string{`\b(?:Async)?Cartesia\(`}},
 	{ID: "runway", Name: "Runway", Kind: "llm", Py: []string{"runwayml"}, NPM: []string{"@runwayml/sdk"},
