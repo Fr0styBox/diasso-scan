@@ -39,6 +39,18 @@ let package = Package(
    // .package(url: "https://github.com/kevinhermawan/OllamaKit"),
    .package(url: "https://github.com/jamesrochabrun/swiftanthropic", from: "1.0.0")
  ])`, map[int]string{6: "openai", 8: "anthropic"}},
+		{"Cargo.toml", `[package]
+name = "svc"
+[dependencies.async-openai]
+version = "0.28"
+[dev-dependencies.qdrant-client]
+version = "1"
+[workspace.dependencies.rig-core]
+version = "0.9"
+[target.'cfg(unix)'.dependencies.ollama-rs]
+version = "0.2"
+[dependencies] # shipped
+mistralai-client = "1"`, map[int]string{3: "openai", 7: "rig", 9: "ollama", 12: "mistral"}},
 		{"pubspec.yaml", `name: app
 dependencies:
   dart_openai: ^5.1.0

@@ -44,14 +44,28 @@ func crateID(name string) string { return crateProviders[strings.ReplaceAll(name
 
 // cargoNames keeps line numbers and returns the crate declared on each line
 // of a [dependencies] / [workspace.dependencies] table (dev and build
-// dependencies are not the product).
+// dependencies are not the product). A dependency can also be its own table,
+// [dependencies.async-openai], in which case the header declares the crate
+// and the lines under it are its version and features, not more crates.
 func cargoNames(raw []string) []string {
 	out := make([]string, len(raw))
 	deps := false
 	for i, l := range raw {
 		t := strings.TrimSpace(l)
 		if strings.HasPrefix(t, "[") {
-			deps = strings.HasSuffix(strings.Trim(t, "[]"), "dependencies") && !strings.Contains(t, "dev-") && !strings.Contains(t, "build-")
+			deps = false
+			segs := cargoTable(t)
+			for j, seg := range segs {
+				if seg != "dependencies" || !(j == 0 || j == 1 && segs[0] == "workspace" || j == 2 && segs[0] == "target") {
+					continue
+				}
+				switch {
+				case j == len(segs)-1:
+					deps = true
+				case j == len(segs)-2:
+					out[i] = segs[j+1]
+				}
+			}
 			continue
 		}
 		if m := cargoDepRe.FindStringSubmatch(l); deps && m != nil {
@@ -59,6 +73,44 @@ func cargoNames(raw []string) []string {
 		}
 	}
 	return out
+}
+
+// cargoTable splits a TOML table header into its dotted key segments,
+// unquoting each one, so [target.'cfg(unix)'.dependencies] splits into
+// target, cfg(unix), dependencies. It returns nil for anything that is not
+// a plain table header (an array of tables, or trailing text that is not a
+// comment).
+func cargoTable(t string) []string {
+	if strings.HasPrefix(t, "[[") {
+		return nil
+	}
+	var segs []string
+	var seg strings.Builder
+	quote := byte(0)
+	for i := 1; i < len(t); i++ {
+		c := t[i]
+		switch {
+		case quote != 0:
+			if c == quote {
+				quote = 0
+			} else {
+				seg.WriteByte(c)
+			}
+		case c == '\'' || c == '"':
+			quote = c
+		case c == '.':
+			segs = append(segs, strings.TrimSpace(seg.String()))
+			seg.Reset()
+		case c == ']':
+			if rest := strings.TrimSpace(t[i+1:]); rest != "" && !strings.HasPrefix(rest, "#") {
+				return nil
+			}
+			return append(segs, strings.TrimSpace(seg.String()))
+		default:
+			seg.WriteByte(c)
+		}
+	}
+	return nil
 }
 
 // rustLines blanks #[cfg(test)] items (inline unit-test modules), keeping
