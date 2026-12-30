@@ -119,6 +119,7 @@ var providers = []provider{
 	{ID: "groq", Name: "Groq", Kind: "llm",
 		Py: []string{"groq", "langchain_groq"}, NPM: []string{"groq-sdk", "@langchain/groq", "@ai-sdk/groq", "@tanstack/ai-groq"},
 		Env: []string{"GROQ_API_KEY"}, Hosts: []string{`api\.groq\.com`}, Calls: []string{`\bChatGroq\(`, `\bGroq::Client\.new\b`}},
+	{ID: "databricks", Name: "Databricks model serving", Kind: "llm", Py: []string{"databricks_openai"}, Calls: []string{`\bDatabricksOpenAI\(`}},
 	{ID: "together", Name: "Together AI", Kind: "llm",
 		Py: []string{"together", "langchain_together"}, NPM: []string{"together-ai", "@ai-sdk/togetherai", "@langchain/together-ai"},
 		Env: []string{"TOGETHER_API_KEY", "TOGETHER_AI_API_KEY"}, Hosts: []string{`api\.together\.(?:xyz|ai)`}, Calls: []string{`\bChatTogether\(`}},
