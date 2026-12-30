@@ -202,6 +202,8 @@ var providers = []provider{
 		Hosts: []string{`api\.(?:(eu)\.)?assemblyai\.com`, `(?:llmgw|tts)\.(us|eu)\.assemblyai\.com`}},
 	{ID: "deepgram", Name: "Deepgram", Kind: "llm", Go: []string{"github.com/deepgram/deepgram-go-sdk"}, Py: []string{"deepgram"}, Pip: []string{"deepgram-sdk"}, NPM: []string{"@deepgram/sdk", "@ai-sdk/deepgram"},
 		Env: []string{"DEEPGRAM_API_KEY"}, Hosts: []string{`api\.(?:(eu)\.)?deepgram\.com`}},
+	{ID: "speechmatics", Name: "Speechmatics", Kind: "llm", Py: []string{"speechmatics"}, Pip: []string{"speechmatics-batch", "speechmatics-rt"},
+		Env: []string{"SPEECHMATICS_API_KEY"}, Hosts: []string{`asr\.api\.speechmatics\.com`}},
 	{ID: "unstructured", Name: "Unstructured (hosted API)", Kind: "llm", Calls: []string{`\bpartition_via_api\s*=\s*True\b`}, Py: []string{"unstructured_client", "unstructured_transform_client"}, NPM: []string{"unstructured-client", "unstructured-transform-client"},
 		Env: []string{"UNSTRUCTURED_API_KEY"}, Hosts: []string{`api\.unstructured(?:app)?\.io`, `[a-z0-9-]+\.api\.unstructuredapp\.io`, `(?:api\.)?transform\.unstructured\.io`},
 		Note: "Hosted document parsing: receives the files you send. The open-source library runs locally."},
