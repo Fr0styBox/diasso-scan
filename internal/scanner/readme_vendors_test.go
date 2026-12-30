@@ -41,7 +41,7 @@ func TestReadmeVendorTable(t *testing.T) {
 	}
 }
 
-// vendorTable renders one row per provider kind, names sorted.
+// vendorTable renders one row per vendor, by kind and then by name.
 func vendorTable() string {
 	kinds := []struct{ kind, label string }{
 		{"llm", "Model, speech and document APIs"},
@@ -57,15 +57,17 @@ func vendorTable() string {
 		names[p.Kind] = append(names[p.Kind], p.Name)
 	}
 	var b strings.Builder
-	b.WriteString("| Category | Count | Vendors |\n|---|--:|---|\n")
+	b.WriteString("| Vendor | Category |\n|---|---|\n") // one vendor a line: two pull requests that each add one no longer conflict
 	for _, k := range kinds {
 		n := names[k.kind]
 		sort.Slice(n, func(a, c int) bool { return strings.ToLower(n[a]) < strings.ToLower(n[c]) })
-		fmt.Fprintf(&b, "| %s | %d | %s |\n", k.label, len(n), strings.Join(n, ", "))
+		for _, name := range n {
+			fmt.Fprintf(&b, "| %s | %s |\n", name, k.label)
+		}
 		delete(names, k.kind)
 	}
 	for k := range names { // a new Kind needs a row above
-		fmt.Fprintf(&b, "| UNKNOWN KIND %q | | |\n", k)
+		fmt.Fprintf(&b, "| UNKNOWN KIND %q | |\n", k)
 	}
 	return b.String()
 }
