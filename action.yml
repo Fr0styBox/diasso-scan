@@ -135,6 +135,9 @@ runs:
         if [ "$rc" = 0 ] || [ "$rc" = 3 ]; then
           echo "out=$out" >> "$GITHUB_OUTPUT"
           if [ "$IN_CDX" = "true" ] && [ -f "$out/ai-bom.cdx.json" ]; then echo "cyclonedx=$out/ai-bom.cdx.json" >> "$GITHUB_OUTPUT"; fi
+          # The scan prints these to stderr, so the text above lacks them.
+          ends="$(jq -r '.providers[]?.model_shutdowns[]?.text | "- " + .' "$out/ai-subprocessors.json" 2>/dev/null)" || ends=""
+          if [ -n "$ends" ]; then { echo; echo "Models with an end date:"; echo; echo "$ends"; } >> "$GITHUB_STEP_SUMMARY"; fi
           # README badge: a static shields.io line with the count of vendors called in code. It links to the
           # public scan of this repo; private repos and GitHub Enterprise link to the scanner instead.
           n="$(jq '[.providers[]? | select(.tier == "called-in-code")] | length' "$out/ai-subprocessors.json" 2>/dev/null)" || n=""

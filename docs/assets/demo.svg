@@ -9,8 +9,8 @@
 <text x="20" y="110" fill="#c9d1d9">Langfuse                           12 refs  app/api/feedback/route.ts:22  -</text>
 <text x="20" y="130" fill="#c9d1d9">OpenAI                             14 refs  app/api/ask/route.ts:25       gpt-6-luna,</text>
 <text x="20" y="150" fill="#c9d1d9">text-embedding-3-small</text>
-<text x="20" y="170" fill="#c9d1d9">3 AI subprocessors, 0 more to confirm, 0 customer-key providers (see AI-SUBPROCESSORS.md), 25 files</text>
-<text x="20" y="190" fill="#c9d1d9">scanned (14 skipped by type) -&gt; diasso-scan</text>
+<text x="20" y="170" fill="#c9d1d9">Your code calls 3 AI vendors. 25 files scanned (14 skipped by type). Reports are in diasso-scan,</text>
+<text x="20" y="190" fill="#c9d1d9">start with AI-SUBPROCESSORS.md</text>
 <text x="20" y="210" fill="#c9d1d9"></text>
 <text x="20" y="230"><tspan fill="#7ee787">$</tspan> <tspan fill="#f0f6fc" font-weight="600">grep -A9 &#x27;^## AI-08&#x27; diasso-scan/ai-questionnaire-draft.md</tspan></text>
 <text x="20" y="250" fill="#a5d6ff">## AI-08. List all AI subprocessors (model/inference providers, AI vendors) that process customer</text>

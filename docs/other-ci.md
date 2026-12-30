@@ -22,7 +22,7 @@ pipelines:
       - step:
           name: AI vendors
           script:
-            - pip install -q diasso-scan==0.5.38
+            - pip install -q diasso-scan==0.5.39
             - diasso-scan . --out ai-vendors --diff .ci/ai-subprocessors.json --fail-on-added
           artifacts:
             upload:
@@ -42,7 +42,7 @@ pool:
 steps:
   - script: |
       python3 -m venv /tmp/ds
-      /tmp/ds/bin/pip install -q diasso-scan==0.5.38
+      /tmp/ds/bin/pip install -q diasso-scan==0.5.39
       /tmp/ds/bin/diasso-scan . --out ai-vendors --diff .ci/ai-subprocessors.json --fail-on-added
     displayName: AI vendors
   - publish: ai-vendors
@@ -63,7 +63,7 @@ pipeline {
       steps {
         sh '''
           python -m venv /tmp/ds
-          /tmp/ds/bin/pip install -q diasso-scan==0.5.38
+          /tmp/ds/bin/pip install -q diasso-scan==0.5.39
           /tmp/ds/bin/diasso-scan . --out ai-vendors --diff .ci/ai-subprocessors.json --fail-on-added
         '''
       }
@@ -86,7 +86,7 @@ jobs:
       - image: cimg/python:3.12
     steps:
       - checkout
-      - run: pip install -q diasso-scan==0.5.38
+      - run: pip install -q diasso-scan==0.5.39
       - run: diasso-scan . --out ai-vendors --diff .ci/ai-subprocessors.json --fail-on-added
       - store_artifacts:
           path: ai-vendors

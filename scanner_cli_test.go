@@ -120,7 +120,7 @@ func TestScannerV011(t *testing.T) {
 	if err := runScanner([]string{repo, "--out", t.TempDir()}, &stdout); err != nil {
 		t.Fatal(err)
 	}
-	if !strings.Contains(stdout.String(), "1 AI subprocessor,") || !strings.Contains(stdout.String(), "0 customer-key providers") {
+	if !strings.Contains(stdout.String(), "Your code calls 1 AI vendor.") || strings.Contains(stdout.String(), "customer's own key") {
 		t.Fatalf("plurals:\n%s", stdout.String())
 	}
 	// With a short-named vendor too, the refs column stays aligned.
@@ -138,7 +138,7 @@ func TestScannerV011(t *testing.T) {
 	if err := runScanner([]string{repo, "--out", t.TempDir(), "--ignore", `app\api\*`}, &stdout); err != nil {
 		t.Fatal(err)
 	}
-	if strings.Contains(stdout.String(), "DashScope") || !strings.Contains(stdout.String(), "0 AI subprocessors") {
+	if strings.Contains(stdout.String(), "DashScope") || !strings.Contains(stdout.String(), "No AI vendor calls found") {
 		t.Fatalf("backslash --ignore not applied:\n%s", stdout.String())
 	}
 
@@ -236,7 +236,7 @@ func TestScannerHelpAndBinaryCollision(t *testing.T) {
 	if _, err := os.Stat(filepath.Join("diasso-scan-report", "ai-subprocessors.json")); err != nil {
 		t.Fatal(err)
 	}
-	if !strings.Contains(stdout.String(), "-> diasso-scan-report") {
+	if !strings.Contains(stdout.String(), "Reports are in diasso-scan-report,") {
 		t.Fatalf("summary does not name the fallback dir:\n%s", stdout.String())
 	}
 	// An explicit --out that is a file still fails.

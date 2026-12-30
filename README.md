@@ -9,19 +9,29 @@
 
 # Diasso Scan
 
-Which AI vendors and models does this repo use? Diasso Scan lists each one with its file and line, and tells you if a model is about to stop.
-
-Want to try it first? Paste a public GitHub repo at [diasso.dev/scan](https://diasso.dev/scan/). It runs on our server, so you don't install anything.
+Finds the AI vendors and models your code calls, with the file and line. If a vendor is shutting a model down, it tells you the date.
 
 [![CI](https://github.com/diasso-dev/diasso-scan/actions/workflows/ci.yml/badge.svg)](https://github.com/diasso-dev/diasso-scan/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/diasso-dev/diasso-scan)](https://github.com/diasso-dev/diasso-scan/releases)
 [![Go Reference](https://pkg.go.dev/badge/github.com/diasso-dev/diasso-scan.svg)](https://pkg.go.dev/github.com/diasso-dev/diasso-scan)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-diasso-dev-diasso-scan-98694d07/badge.svg)](https://www.tensorblock.co/mcp/servers/github-diasso-dev-diasso-scan-98694d07)
-[![diasso-scan MCP server](https://glama.ai/mcp/servers/diasso-dev/diasso-scan/badges/score.svg)](https://glama.ai/mcp/servers/diasso-dev/diasso-scan)
-[![Open Source Alternatives](https://www.opensourcealternatives.to/badge-osa.svg)](https://www.opensourcealternatives.to)
 
 </div>
+
+```console
+$ uvx diasso-scan .
+Anthropic                           5 refs  app.py:11  claude-sonnet-4-5
+OpenAI                              5 refs  app.py:4   gpt-4o
+Your code calls 2 AI vendors. 2 files scanned. Reports are in diasso-scan, start with AI-SUBPROCESSORS.md
+diasso-scan: note: Anthropic stopped serving claude-sonnet-4-5 on the Claude API on 2026-11-30. Anthropic names claude-sonnet-5-6 as the replacement.
+diasso-scan: note: OpenAI stops serving gpt-4o on the OpenAI API on 2027-01-14. OpenAI names gpt-6-luna as the replacement.
+```
+
+That's a two-file app. I cut the end of each note, where it links the vendor's own page.
+
+No install needed: paste a public GitHub repo at [diasso.dev/scan](https://diasso.dev/scan/). That one runs on our server.
+
+Here is a slightly bigger app:
 
 ```console
 $ git clone --depth 1 https://github.com/diasso-dev/notes-ai-demo
@@ -29,7 +39,7 @@ $ uvx diasso-scan notes-ai-demo
 Anthropic                           8 refs  worker/summarize.py:8         claude-haiku-5-5
 Langfuse                           12 refs  app/api/feedback/route.ts:22  -
 OpenAI                             14 refs  app/api/ask/route.ts:25       gpt-6-luna, text-embedding-3-small
-3 AI subprocessors, 0 more to confirm, 0 customer-key providers (see AI-SUBPROCESSORS.md), 25 files scanned (14 skipped by type) -> diasso-scan
+Your code calls 3 AI vendors. 25 files scanned (14 skipped by type). Reports are in diasso-scan, start with AI-SUBPROCESSORS.md
 ```
 
 Each count comes with the lines behind it. A few of the 14 OpenAI lines from `diasso-scan/AI-SUBPROCESSORS.md`:
@@ -40,7 +50,7 @@ Each count comes with the lines behind it. A few of the 14 OpenAI lines from `di
 - `lib/ai/openai.ts:4` model `gpt-6-luna`
 ```
 
-notes-ai-demo is a small app we keep public for this. Output is from v0.5.38. Unedited reports for three bigger public repos are in [`examples/`](examples/).
+notes-ai-demo is a small app we keep public for this. Output is from v0.5.39. Unedited reports for three bigger public repos are in [`examples/`](examples/).
 
 Run it to see which AI vendors and models are in a codebase, where the code calls them, and which ones get prompts or user data. It covers LLM APIs like OpenAI and Anthropic, plus vector stores and tracing tools ([full list](docs/vendors.md)). What each vendor keeps by default is on our [provider pages](https://diasso.dev/providers/), with links to the vendor's own terms.
 
@@ -114,20 +124,31 @@ All flags are in [docs/usage.md](docs/usage.md).
 
 ## GitHub Action: fail a pull request that adds an AI vendor
 
+Save this as `.github/workflows/diasso-scan.yml`:
+
 ```yaml
-- uses: actions/checkout@v7
-  with:
-    persist-credentials: false
-- uses: diasso-dev/diasso-scan@v0.5.38
-  with:
-    previous: .github/ai-subprocessors.json   # optional baseline
-    fail-on-added: "true"                     # fail a PR that adds a vendor
+name: diasso-scan
+on:
+  pull_request:
+jobs:
+  diasso-scan:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: diasso-dev/diasso-scan@v0.5.39
+        with:
+          previous: .github/ai-subprocessors.json   # the list to compare with
+          fail-on-added: "true"                     # fail a PR that adds a vendor
 ```
 
-You need a baseline first. Run this in your repo, then commit the file it copies:
+That already works. It lists what it finds and passes. To make it fail when a PR adds a vendor, it needs a list to compare with. Run this in your repo and commit the file:
 
 ```sh
-uvx diasso-scan . --out /tmp/diasso-scan && cp /tmp/diasso-scan/ai-subprocessors.json .github/
+mkdir -p .github && uvx diasso-scan . --out /tmp/diasso-scan && cp /tmp/diasso-scan/ai-subprocessors.json .github/
 ```
 
 On pull requests it reads the baseline from the base branch, so a PR can't add a vendor and update the baseline in one go.
@@ -201,7 +222,7 @@ If the scan gets a row wrong or misses a vendor, please [tell us which row](http
 
 Want a small first PR? The [good first issues](https://github.com/diasso-dev/diasso-scan/labels/good%20first%20issue) each have a snippet that reproduces the miss and name the entry to change.
 
-People who fixed something here so far: [@TurkishTM](https://github.com/TurkishTM), [@Anshieee](https://github.com/Anshieee), [@ds0008](https://github.com/ds0008), [@9jaDevo](https://github.com/9jaDevo), [@Nitjsefnie](https://github.com/Nitjsefnie), [@namanraii](https://github.com/namanraii), [@Yievu](https://github.com/Yievu), [@flaviomartil](https://github.com/flaviomartil), [@haseemajaz](https://github.com/haseemajaz), [@Kartikey22196](https://github.com/Kartikey22196), [@limeefun](https://github.com/limeefun), [@MeHalogen](https://github.com/MeHalogen), [@pradeep123935](https://github.com/pradeep123935), [@sarthakshetty94](https://github.com/sarthakshetty94) and [@wilsonccccc](https://github.com/wilsonccccc). Thank you. Your name goes here with your first merged PR.
+People who fixed something here so far: [@TurkishTM](https://github.com/TurkishTM), [@Anshieee](https://github.com/Anshieee), [@ds0008](https://github.com/ds0008), [@9jaDevo](https://github.com/9jaDevo), [@Nitjsefnie](https://github.com/Nitjsefnie), [@namanraii](https://github.com/namanraii), [@Yievu](https://github.com/Yievu), [@flaviomartil](https://github.com/flaviomartil), [@haseemajaz](https://github.com/haseemajaz), [@Kartikey22196](https://github.com/Kartikey22196), [@limeefun](https://github.com/limeefun), [@MeHalogen](https://github.com/MeHalogen), [@pradeep123935](https://github.com/pradeep123935), [@sarthakshetty94](https://github.com/sarthakshetty94), [@wilsonccccc](https://github.com/wilsonccccc), [@binaryguru101](https://github.com/binaryguru101), [@crypto09killer](https://github.com/crypto09killer), [@maxlongartist](https://github.com/maxlongartist), [@Phoenix0531-sudo](https://github.com/Phoenix0531-sudo) and [@xmacg198620](https://github.com/xmacg198620). Thank you. Your name goes here with your first merged PR.
 
 Do you run it at work? Add your team to [ADOPTERS.md](ADOPTERS.md). If this saved you some grepping, a star helps other people find it.
 
@@ -212,3 +233,9 @@ Security issues: please report them privately, see [SECURITY.md](SECURITY.md).
 [MIT](LICENSE). Made by [Diasso](https://diasso.dev). We also answer whole security questionnaires, policy rows included, if you need that.
 
 Part of the model names, and the host names that label unlisted AI endpoints, come from [models.dev](https://github.com/anomalyco/models.dev) (MIT). Its license is in [NOTICE](NOTICE).
+
+Listed on:
+
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-diasso-dev-diasso-scan-98694d07/badge.svg)](https://www.tensorblock.co/mcp/servers/github-diasso-dev-diasso-scan-98694d07)
+[![diasso-scan MCP server](https://glama.ai/mcp/servers/diasso-dev/diasso-scan/badges/score.svg)](https://glama.ai/mcp/servers/diasso-dev/diasso-scan)
+[![Open Source Alternatives](https://www.opensourcealternatives.to/badge-osa.svg)](https://www.opensourcealternatives.to)

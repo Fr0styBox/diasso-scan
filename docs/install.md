@@ -46,7 +46,7 @@ Run `scoop update diasso-scan` to get new releases. The bucket installs the zip 
 Linux, macOS and Windows, amd64 and arm64, from the [releases page](https://github.com/diasso-dev/diasso-scan/releases). Check the archive against `checksums.txt`. Set `p` to `darwin_arm64` (Apple silicon), `darwin_amd64` (Intel Mac), `linux_amd64` or `linux_arm64`:
 
 ```
-v=0.5.38 p=darwin_arm64
+v=0.5.39 p=darwin_arm64
 curl -sSLO https://github.com/diasso-dev/diasso-scan/releases/download/v$v/diasso-scan_${v}_$p.tar.gz
 curl -sSLO https://github.com/diasso-dev/diasso-scan/releases/download/v$v/checksums.txt
 shasum -a 256 -c checksums.txt --ignore-missing   # Linux: sha256sum -c --ignore-missing checksums.txt
@@ -66,7 +66,7 @@ The image `registry.gitlab.com/diasso-dev1/diasso-scan` is the release binary on
 docker run --rm -u "$(id -u):$(id -g)" -v "$PWD:/src" registry.gitlab.com/diasso-dev1/diasso-scan .
 ```
 
-The reports end up in `./diasso-scan` in your repo. Pass `-u` so the scan runs as you. Then it can write there, and the files are yours. Each release gets its own tag, like `:v0.5.38`. Use `latest` for the newest one. It's built in [our GitLab project](https://gitlab.com/diasso-dev1/diasso-scan) from the same release files, after a checksum check.
+The reports end up in `./diasso-scan` in your repo. Pass `-u` so the scan runs as you. Then it can write there, and the files are yours. Each release gets its own tag, like `:v0.5.39`. Use `latest` for the newest one. It's built in [our GitLab project](https://gitlab.com/diasso-dev1/diasso-scan) from the same release files, after a checksum check.
 
 ## GitHub Action
 
@@ -79,7 +79,7 @@ To run the scan from [pre-commit](https://pre-commit.com), add this to `.pre-com
 ```yaml
 repos:
   - repo: https://github.com/diasso-dev/diasso-scan
-    rev: v0.5.38
+    rev: v0.5.39
     hooks:
       - id: diasso-scan
         args: [--diff, .ai-subprocessors.json, --fail-on-added]   # optional: fail a commit that adds a vendor

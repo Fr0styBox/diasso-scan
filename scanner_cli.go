@@ -183,8 +183,17 @@ func runScanner(args []string, stdout io.Writer) error {
 	if inv.SkippedByType > 0 {
 		skipped = fmt.Sprintf(" (%d skipped by type)", inv.SkippedByType)
 	}
-	fmt.Fprintf(stdout, "%s, %d more to confirm, %s (see AI-SUBPROCESSORS.md), %s scanned%s -> %s\n",
-		plural(subs, "AI subprocessor"), check, plural(byok, "customer-key provider"), plural(inv.FilesScanned, "file"), skipped, *out)
+	found := "No AI vendor calls found"
+	if subs > 0 {
+		found = "Your code calls " + plural(subs, "AI vendor")
+	}
+	if check > 0 {
+		found += fmt.Sprintf(", %d more to check by hand", check)
+	}
+	if byok > 0 {
+		found += fmt.Sprintf(", %d only with your customer's own key", byok)
+	}
+	fmt.Fprintf(stdout, "%s. %s scanned%s. Reports are in %s, start with AI-SUBPROCESSORS.md\n", found, plural(inv.FilesScanned, "file"), skipped, *out)
 	for _, p := range inv.Providers {
 		for _, s := range p.Shutdowns { // stderr: the Action parses stdout
 			fmt.Fprintf(os.Stderr, "diasso-scan: note: %s\n", s.Text)
@@ -236,7 +245,7 @@ var releaseVersion string
 // the checklist in scripts/build_scanner_export.sh). pre-commit builds the
 // hook from a tagless shallow clone, so Go stamps a pseudo-version
 // (v0.0.0-20261223075945-1b2c34060b76); the header shows this instead.
-const lastRelease = "v0.5.38"
+const lastRelease = "v0.5.39"
 
 // pseudoRe: a Go pseudo-version (vX.Y.Z-[pre.]yyyymmddhhmmss-<12 hex>).
 var pseudoRe = regexp.MustCompile(`^v\d+\.\d+\.\d+-(?:[\w.]+\.)?(?:0\.)?\d{14}-[0-9a-f]{12}(?:\+dirty)?$`)

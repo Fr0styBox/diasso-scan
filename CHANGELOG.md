@@ -4,6 +4,13 @@ All notable changes to Diasso Scan, called ai-inventory before v0.4.0. Versions 
 
 ## Unreleased
 
+## v0.5.39 (2026-12-30)
+
+- New vendor: Azure AI Speech, for the Python and Node SDKs (@maxlongartist, #150).
+- The last line of a scan is plain now, like "Your code calls 2 AI vendors". Lines we don't need stay out of it. If a script of yours reads that line, read `ai-subprocessors.json` instead.
+- The Action's job summary lists models with an end date. Before, that was only in the log.
+- The README has the whole workflow file for the Action, and the command that starts a baseline works in a repo without a `.github` folder.
+
 ## v0.5.38 (2026-12-30)
 
 - New vendors: Composio (@9jaDevo, #126), Google Cloud Text-to-Speech and DigitalOcean Inference (@crypto09killer, #130 and #131), Azure Translator (@Phoenix0531-sudo, #132), Speechmatics (@namanraii, #133), Databricks model serving, Retell AI and Vapi (@binaryguru101, #137, #139 and #140).

@@ -17,7 +17,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: diasso-dev/diasso-scan@v0.5.38
+      - uses: diasso-dev/diasso-scan@v0.5.39
         with:
           previous: .github/ai-subprocessors.json   # optional: a committed baseline
           fail-on-added: "true"                     # optional: fail a PR that adds a vendor
@@ -49,9 +49,9 @@ jobs:
 
 ## What it does
 
-- The reports upload as the `ai-subprocessors` build artifact. The step summary shows vendor names and model ids only.
+- The reports upload as the `ai-subprocessors` build artifact. The step summary shows vendor names, the first file and line, model ids and any model end dates.
 - On pull requests the Action reads `previous` from the base branch, so a PR can't add a vendor and update the baseline in the same change. It uses `git show` when the base branch is fetched, otherwise the GitHub API with the job token (`contents: read` is enough).
-- With no baseline yet, it prints a notice and runs without `--diff`. To start the change log, run `diasso-scan . --out /tmp/diasso-scan && cp /tmp/diasso-scan/ai-subprocessors.json .github/` and commit the file.
+- With no baseline yet, it prints a notice and runs without `--diff`. To start the change log, run `mkdir -p .github && diasso-scan . --out /tmp/diasso-scan && cp /tmp/diasso-scan/ai-subprocessors.json .github/` and commit the file.
 - It refuses to write reports through a symlink.
 - It also prints a line of Markdown you can paste into your README to get a badge. The badge shows how many vendors your code calls. The line is in the log, the step summary and the `badge` output. For a public repo on github.com the badge links to that repo's scan on diasso.dev. Otherwise it just links here.
 
@@ -71,7 +71,7 @@ Set `comment: "true"` and the Action also puts the new vendors in a PR comment. 
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: diasso-dev/diasso-scan@v0.5.38
+      - uses: diasso-dev/diasso-scan@v0.5.39
         with:
           previous: .github/ai-subprocessors.json
           comment: "true"
