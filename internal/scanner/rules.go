@@ -154,6 +154,7 @@ var providers = []provider{
 		NPM: []string{"@perplexity-ai/perplexity_ai", "@ai-sdk/perplexity"},
 		Env: []string{"PERPLEXITY_API_KEY", "PPLX_API_KEY"}, Hosts: []string{`api\.perplexity\.ai`},
 		Calls: []string{`\bChatPerplexity\(`}},
+	{ID: "reducto", Name: "Reducto", Kind: "llm", Py: []string{"reducto"}, Pip: []string{"reductoai"}, NPM: []string{"reductoai"}, Env: []string{"REDUCTO_API_KEY"}, Hosts: []string{`platform\.reducto\.ai`}},
 	{ID: "voyage", Name: "Voyage AI", Kind: "llm",
 		Py: []string{"voyageai", "langchain_voyageai"}, NPM: []string{"voyageai", "@ai-sdk/voyage", "voyage-ai-provider"}, Env: []string{"VOYAGE_API_KEY"}, Hosts: []string{`api\.voyageai\.com`}},
 	// OpenAI-compatible hosts: an OpenAI / Anthropic SDK pointed at one of these
