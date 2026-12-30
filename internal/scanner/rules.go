@@ -271,6 +271,7 @@ var providers = []provider{
 	{ID: "textract", Name: "Amazon Textract", Kind: "llm", NPM: []string{"@aws-sdk/client-textract"}, Calls: []string{`\bclient\(\s*(?:service_name\s*=\s*)?["']textract["']`}},
 	{ID: "leonardo", Name: "Leonardo.Ai (image generation)", Kind: "llm", Py: []string{"leonardo_ai_sdk"}, Pip: []string{"leonardo-ai-sdk"}, NPM: []string{"@leonardo-ai/sdk"}, Env: []string{"LEONARDO_API_KEY"}, Hosts: []string{`cloud\.leonardo\.ai`}},
 	{ID: "vultr-inference", Name: "Vultr Serverless Inference", Kind: "llm", Env: []string{"VULTR_INFERENCE_API_KEY"}, Hosts: []string{`api\.vultrinference\.com`}},
+	{ID: "digitalocean-inference", Name: "DigitalOcean Inference", Kind: "llm", Py: []string{"pydo.inference"}, Hosts: []string{`inference\.do-ai\.run`}}, // plain pydo also manages droplets and SSH keys
 	// AI services that are not chat LLMs but receive customer content.
 	{ID: "llamacloud", Name: "LlamaCloud (LlamaParse / LlamaExtract / LlamaCloud Index)", Kind: "llm", Go: []string{"github.com/run-llama/llama-parse-go"},
 		Py:  []string{"llama_cloud", "llama_cloud_services", "llama_parse", "llama_index.indices.managed.llama_cloud"},
