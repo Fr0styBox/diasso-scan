@@ -16,6 +16,9 @@ func TestModelShutdowns(t *testing.T) {
 	gemini := func(client, model string) string {
 		return "from google import genai\nc = genai.Client(" + client + ")\nr = c.models.generate_content(model=\"" + model + "\", contents=m)\n"
 	}
+	mistral := func(model string) string {
+		return "from mistralai import Mistral\nc = Mistral(api_key=k)\nr = c.chat.complete(model=\"" + model + "\", messages=m)\n"
+	}
 	const before, after = "2027-01-01", "2027-03-01"
 	for _, c := range []struct{ name, src, day, want string }{ // want "": no shutdown reported
 		{"openai", py("gpt-4o"), before, "OpenAI stops serving gpt-4o on the OpenAI API on 2027-01-14. OpenAI names gpt-6-luna as the replacement. Source: https://developers.openai.com/api/docs/deprecations"},
@@ -39,6 +42,23 @@ func TestModelShutdowns(t *testing.T) {
 		{"gemini, earliest date passed", gemini("", "gemini-3.1-flash-lite"), "2027-06-01", "The earliest date Google gave for stopping gemini-3.1-flash-lite on the Gemini API, 2027-05-07, has passed."},
 		{"gemini, rerouted", gemini("", "gemini-2.5-flash"), before, "From 2026-12-01, Google answers calls to gemini-2.5-flash on the Gemini API with gemini-3.5-flash-lite."},
 		{"vertex", gemini("vertexai=True, project=\"p\"", "gemini-2.5-flash"), before, ""},
+		{"realtime", py("gpt-realtime"), before, "OpenAI stops serving gpt-realtime on the OpenAI API on 2027-01-20. OpenAI names gpt-realtime-2.1 as the replacement."},
+		{"audio mini", py("gpt-audio-mini"), before, "OpenAI stops serving gpt-audio-mini on the OpenAI API on 2027-01-20. OpenAI names gpt-audio-1.5 as the replacement."},
+		{"realtime, live model", py("gpt-realtime-2.1-mini"), before, ""},
+		{"imagen", gemini("", "imagen-4.0-generate-001"), before, "Google stopped serving imagen-4.0-generate-001 on the Gemini API on 2026-08-17."},
+		{"langchain default", "from langchain_openai import ChatOpenAI, OpenAI\nllm = OpenAI(temperature=0)\nllm.invoke(q)\n", before, "OpenAI stopped serving gpt-3.5-turbo-instruct on the OpenAI API on 2026-09-28."},
+		{"langchain default, import over lines", "from langchain_openai import (\n    ChatOpenAI,\n    OpenAI,\n)\nllm = OpenAI(\n    temperature=0,\n)\n", before, "gpt-3.5-turbo-instruct"},
+		{"langchain with a model", "from langchain_openai import OpenAI\nllm = OpenAI(\n    model=\"gpt-6-luna\",\n)\n", before, ""},
+		{"langchain with unknown arguments", "from langchain_openai import OpenAI\nllm = OpenAI(**kw)\n", before, ""},
+		{"langchain at another address", "from langchain_openai import OpenAI\nllm = OpenAI(base_url=\"http://localhost:8000/v1\")\n", before, ""},
+		{"langchain chat class only", "from langchain_openai import ChatOpenAI\nllm = ChatOpenAI()\n", before, ""},
+		{"openai's own class", "from openai import OpenAI\nfrom langchain_openai import ChatOpenAI\nc = OpenAI()\n", before, ""},
+		{"langchain_community", "from langchain_community.llms import OpenAI\nllm = OpenAI()\n", before, ""},
+		{"mistral, no replacement", mistral("codestral-latest"), "2026-12-30", "Mistral stops serving codestral-latest on the Mistral API on 2026-12-31. Source: https://docs.mistral.ai/models"},
+		{"mistral, replacement", mistral("mistral-large-2512"), before, "Mistral stops serving mistral-large-2512 on the Mistral API on 2027-04-30. Mistral names Mistral Large 4 as the replacement. Old calls may go to that one. Source:"},
+		{"mistral, stopped", mistral("open-mistral-nemo"), before, "Mistral stopped serving open-mistral-nemo on the Mistral API on 2026-07-31."},
+		{"mistral, current model", mistral("mistral-large-latest"), before, ""},
+		{"mistral on openrouter", "from openai import OpenAI\nc = OpenAI(base_url=\"https://openrouter.ai/api/v1\")\nr = c.chat.completions.create(model=\"mistralai/codestral-2508\", messages=m)\n", before, ""},
 		{"only a name", "NAMES = [\"gpt-4o\"]\n", before, ""},
 	} {
 		t.Run(c.name, func(t *testing.T) {
@@ -54,6 +74,15 @@ func TestModelShutdowns(t *testing.T) {
 				t.Errorf("got %q, want %q: %+v", all, c.want, inv.Providers)
 			}
 		})
+	}
+
+	live, _ := scanTree(t, map[string]string{"app/x.py": py("gpt-realtime-2.1-mini")})
+	if len(live.Providers) != 1 || !contains(live.Providers[0].Models, "gpt-realtime-2.1-mini") {
+		t.Errorf("gpt-realtime-2.1-mini is not read as a model: %+v", live.Providers)
+	}
+	lc, _ := scanTree(t, map[string]string{"app/x.py": "from langchain_openai import OpenAI\nllm = OpenAI()\n"})
+	if len(lc.Providers) == 0 || !strings.Contains(lc.Providers[0].Note, "without a model at app/x.py:2. It uses its default there, gpt-3.5-turbo-instruct.") {
+		t.Errorf("no note on LangChain's default model: %+v", lc.Providers)
 	}
 
 	setDay(t, before)

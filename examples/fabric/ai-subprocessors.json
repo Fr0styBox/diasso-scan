@@ -10,8 +10,8 @@
   "truncated": [
     "scripts/pattern_descriptions/pattern_extracts.json: skipped, data file larger than 256 KB"
   ],
-  "tool_version": "v0.5.36",
-  "rules_version": 41,
+  "tool_version": "v0.5.37",
+  "rules_version": 42,
   "providers": [
     {
       "id": "aimlapi",
@@ -144,7 +144,7 @@
           "date": "2027-01-22",
           "replacement": "claude-opus-5-6 or claude-opus-5-5",
           "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
-          "text": "Anthropic stops serving claude-opus-4-5 on the Claude API on 2027-01-22. Anthropic names claude-opus-5-6 or claude-opus-5-5 as the replacement. Source: https://platform.claude.com/docs/en/about-claude/model-deprecations (read 2026-12-29)."
+          "text": "Anthropic stops serving claude-opus-4-5 on the Claude API on 2027-01-22. Anthropic names claude-opus-5-6 or claude-opus-5-5 as the replacement. Source: https://platform.claude.com/docs/en/about-claude/model-deprecations (read 2026-12-30)."
         },
         {
           "models": [
@@ -153,7 +153,7 @@
           "date": "2026-11-30",
           "replacement": "claude-sonnet-5-6",
           "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
-          "text": "Anthropic stopped serving claude-sonnet-4-5 on the Claude API on 2026-11-30. Anthropic names claude-sonnet-5-6 as the replacement. Source: https://platform.claude.com/docs/en/about-claude/model-deprecations (read 2026-12-29)."
+          "text": "Anthropic stopped serving claude-sonnet-4-5 on the Claude API on 2026-11-30. Anthropic names claude-sonnet-5-6 as the replacement. Source: https://platform.claude.com/docs/en/about-claude/model-deprecations (read 2026-12-30)."
         }
       ],
       "regions": [],
@@ -353,7 +353,7 @@
           "date": "2026-03-09",
           "replacement": "gemini-3.1-pro-preview",
           "source": "https://ai.google.dev/gemini-api/docs/deprecations",
-          "text": "Google stopped serving gemini-3-pro-preview on the Gemini API on 2026-03-09. Google names gemini-3.1-pro-preview as the replacement. Source: https://ai.google.dev/gemini-api/docs/deprecations (read 2026-12-29)."
+          "text": "Google stopped serving gemini-3-pro-preview on the Gemini API on 2026-03-09. Google names gemini-3.1-pro-preview as the replacement. Source: https://ai.google.dev/gemini-api/docs/deprecations (read 2026-12-30)."
         }
       ],
       "regions": [],
@@ -575,7 +575,7 @@
           "date": "2026-12-11",
           "replacement": "gpt-6.2-sol",
           "source": "https://developers.openai.com/api/docs/deprecations",
-          "text": "OpenAI stopped serving gpt-5 on the OpenAI API on 2026-12-11. OpenAI names gpt-6.2-sol as the replacement. Source: https://developers.openai.com/api/docs/deprecations (read 2026-12-29)."
+          "text": "OpenAI stopped serving gpt-5 on the OpenAI API on 2026-12-11. OpenAI names gpt-6.2-sol as the replacement. Source: https://developers.openai.com/api/docs/deprecations (read 2026-12-30)."
         },
         {
           "models": [
@@ -584,7 +584,7 @@
           "date": "2026-12-11",
           "replacement": "gpt-6-luna",
           "source": "https://developers.openai.com/api/docs/deprecations",
-          "text": "OpenAI stopped serving gpt-5-nano on the OpenAI API on 2026-12-11. OpenAI names gpt-6-luna as the replacement. Source: https://developers.openai.com/api/docs/deprecations (read 2026-12-29)."
+          "text": "OpenAI stopped serving gpt-5-nano on the OpenAI API on 2026-12-11. OpenAI names gpt-6-luna as the replacement. Source: https://developers.openai.com/api/docs/deprecations (read 2026-12-30)."
         },
         {
           "models": [
@@ -594,7 +594,7 @@
           "date": "2026-07-23",
           "replacement": "gpt-5.6-terra",
           "source": "https://developers.openai.com/api/docs/deprecations",
-          "text": "OpenAI stopped serving gpt-4o-mini-search-preview-2025-03-11, gpt-4o-search-preview-2025-03-11 on the OpenAI API on 2026-07-23. OpenAI names gpt-5.6-terra as the replacement. Source: https://developers.openai.com/api/docs/deprecations (read 2026-12-29)."
+          "text": "OpenAI stopped serving gpt-4o-mini-search-preview-2025-03-11, gpt-4o-search-preview-2025-03-11 on the OpenAI API on 2026-07-23. OpenAI names gpt-5.6-terra as the replacement. Source: https://developers.openai.com/api/docs/deprecations (read 2026-12-30)."
         }
       ],
       "regions": [],

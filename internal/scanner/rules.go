@@ -45,9 +45,10 @@ type provider struct {
 // 38 = v0.5.32,
 // 39 = v0.5.33,
 // 40 = v0.5.35,
-// 41 = v0.5.36
+// 41 = v0.5.36,
+// 42 = v0.5.37
 // (inventories before v0.2.0 carry no version).
-const RulesVersion = 41
+const RulesVersion = 42
 
 // ponytail: a static table, not a plugin system. Adding a vendor = one entry
 // here (+ a model family below if it has proprietary model ids).
@@ -930,7 +931,7 @@ const unk = `(?:-[a-z]{3,10})?`
 var openHosts = []string{"together", "fireworks", "openrouter", "groq", "deepinfra", "baseten", "cerebras", "siliconflow", "novita", "nvidia", "huggingface", "bedrock", "ollama", "vllm"}
 
 var families = []family{
-	{regexp.MustCompile(`^(?:gpt-\d+(?:\.\d+)?o?` + seg + unk + `|gpt-oss-\d+b|gpt-image-\d(?:\.\d)?(?:-mini)?|chatgpt-4o-latest|o[134](?:-mini|-pro|-preview|-deep-research)(?:-high|-low|-\d{4}-\d{2}-\d{2})?|text-embedding-(?:3-small|3-large|ada-002)|dall-e-[23]|whisper-1|tts-1(?:-hd)?|(?:omni|text)-moderation-(?:latest|stable|\d{4}-\d{2}-\d{2}))$`),
+	{regexp.MustCompile(`^(?:gpt-\d+(?:\.\d+)?o?` + seg + unk + `|gpt-oss-\d+b|gpt-(?:realtime|audio|live)-\d(?:\.\d)?(?:-mini)?|gpt-image-\d(?:\.\d)?(?:-mini)?|chatgpt-4o-latest|o[134](?:-mini|-pro|-preview|-deep-research)(?:-high|-low|-\d{4}-\d{2}-\d{2})?|text-embedding-(?:3-small|3-large|ada-002)|dall-e-[23]|whisper-1|tts-1(?:-hd)?|(?:omni|text)-moderation-(?:latest|stable|\d{4}-\d{2}-\d{2}))$`),
 		"openai", []string{"azure-openai", "openrouter", "bedrock", "openai"}, "openai"}, // gpt-oss also runs on Bedrock
 	{regexp.MustCompile(`^claude-(?:\d+(?:\.\d+)*|instant|opus|sonnet|haiku|fable)` + seg + unk + `(?:@(?:\d{8}|default))?$`), "anthropic", []string{"bedrock", "google-vertex", "openrouter", "anthropic"}, "anthropic"},
 	{regexp.MustCompile(`^(?:gemini-(?:\d+(?:\.\d+)*|pro|flash|ultra|nano|embedding|exp)` + seg + unk + `|text-embedding-00\d|text-multilingual-embedding-00\d|imagen-\d(?:\.\d)?` + seg + `)$`), "google", []string{"google-vertex", "openrouter", "google-gemini"}, "google-gemini"},

@@ -44,11 +44,19 @@ var (
 	agentCtorRe    = regexp.MustCompile(`(?:^|[^\w.])((?:Llm)?Agent)\(`)
 	modelArgRe     = regexp.MustCompile(`\bmodel\s*=\s*(f?["'])?`)
 	adkGeminiRe    = regexp.MustCompile(`\bmodel\s*=\s*["']gemini-`)
-	mem0Re         = regexp.MustCompile(`(?m)^\s*from\s+mem0\s+import\b[^\n]*\b(?:Async)?Memory\b`)
-	mem0CtorRe     = regexp.MustCompile(`(?:^|[^\w.])((?:Async)?Memory)\(\s*\)`)
-	mem0ProvRe     = regexp.MustCompile(`["']provider["']\s*:\s*["'](openai|azure_openai|aws_bedrock|anthropic|groq|gemini|together|deepseek|xai|ollama|vertexai)["']`)
-	mem0Vendor     = map[string]string{"openai": "openai", "azure_openai": "azure-openai", "aws_bedrock": "bedrock", "anthropic": "anthropic", "groq": "groq", "gemini": "google-gemini", "together": "together", "deepseek": "deepseek", "xai": "xai", "ollama": "ollama", "vertexai": "google-vertex"}
+	// langchain_openai's OpenAI() with no model runs on gpt-3.5-turbo-instruct in all 165 releases, 0.0.1 to 1.8.11 (read
+	// 2026-12-30). langchain_community's own OpenAI() had another default up to 0.0.4, so it is not read.
+	lcOpenAIRe    = regexp.MustCompile(`(?m)^\s*from\s+langchain_openai\s+import\s+(?:\([^)]*|[^\n(]*)\bOpenAI[ \t]*(?:[,)#\r]|$)`)
+	oaiOpenAIRe   = regexp.MustCompile(`(?m)^\s*from\s+(?:openai|langchain[\w.]*\.llms[\w.]*)\s+import\s+(?:\([^)]*|[^\n(]*)\bOpenAI\b`)
+	lcOpenAICtor  = regexp.MustCompile(`(?:^|[^\w.])OpenAI\(`)
+	lcOpenAIArgRe = regexp.MustCompile(`\*\*|\b(?:model|model_name|base_url|openai_api_base)\s*=`)
+	mem0Re        = regexp.MustCompile(`(?m)^\s*from\s+mem0\s+import\b[^\n]*\b(?:Async)?Memory\b`)
+	mem0CtorRe    = regexp.MustCompile(`(?:^|[^\w.])((?:Async)?Memory)\(\s*\)`)
+	mem0ProvRe    = regexp.MustCompile(`["']provider["']\s*:\s*["'](openai|azure_openai|aws_bedrock|anthropic|groq|gemini|together|deepseek|xai|ollama|vertexai)["']`)
+	mem0Vendor    = map[string]string{"openai": "openai", "azure_openai": "azure-openai", "aws_bedrock": "bedrock", "anthropic": "anthropic", "groq": "groq", "gemini": "google-gemini", "together": "together", "deepseek": "deepseek", "xai": "xai", "ollama": "ollama", "vertexai": "google-vertex"}
 )
+
+const lcOpenAIModel = "gpt-3.5-turbo-instruct"
 
 // csNewRe: a C# client made with "new Name(", an object initializer, or a
 // target-typed "Name x = new(".
@@ -58,9 +66,9 @@ func csNewRe(name string) *regexp.Regexp {
 
 // libClients: which of the rules below a file switches on.
 type libClients struct {
-	cs, csAnth, csGenai, php, phpLaravel, strands, adk, mem0, mem0Cfg bool
-	jvmGenai, jvmCohere                                               bool
-	strandsCls                                                        map[string]string // OpenAIModel -> openai
+	cs, csAnth, csGenai, php, phpLaravel, strands, adk, mem0, mem0Cfg, lcOpenAI bool
+	jvmGenai, jvmCohere                                                         bool
+	strandsCls                                                                  map[string]string // OpenAIModel -> openai
 }
 
 func libClientsOf(rel, joined string) (c libClients) {
@@ -79,6 +87,7 @@ func libClientsOf(rel, joined string) (c libClients) {
 		c.strands = strandsRe.MatchString(joined)
 		c.adk = adkRe.MatchString(joined)
 		c.mem0 = mem0Re.MatchString(joined)
+		c.lcOpenAI = lcOpenAIRe.MatchString(joined) && !oaiOpenAIRe.MatchString(joined)
 		c.mem0Cfg = c.mem0 && strings.Contains(joined, "Memory.from_config(")
 		for _, m := range strandsModelRe.FindAllStringSubmatch(joined, -1) {
 			if id := strandsVendor[m[1]]; id != "" {
@@ -221,6 +230,15 @@ func (c libClients) find(line string, lines []string, i int, f func(kind, prov, 
 				if v := emit(m[2], "google-gemini", line[m[2]:m[3]]+"() with a Gemini model (Google ADK)"); v != nil {
 					v.defEP = "google-gemini" // GOOGLE_GENAI_USE_VERTEXAI moves it
 				}
+			}
+		}
+	}
+	if c.lcOpenAI {
+		if m := lcOpenAICtor.FindStringIndex(line); m != nil && !inText(line[:m[0]]) {
+			if w := window(lines, i, m[1]-1); strings.HasSuffix(w, ")") && !lcOpenAIArgRe.MatchString(w) {
+				d := f("model", "", lcOpenAIModel)
+				d.family, d.lcDefault = "openai", true
+				out = append(out, d)
 			}
 		}
 	}

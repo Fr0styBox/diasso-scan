@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:ff1053d8-be18-5c3f-88ae-ddc3cebf1a97",
+  "serialNumber": "urn:uuid:8db1954c-353c-5cb9-af40-586094feeba4",
   "version": 1,
   "metadata": {
     "timestamp": "1970-01-01T00:00:00Z",
@@ -28,7 +28,7 @@
     "properties": [
       {
         "name": "diasso:rules-version",
-        "value": "41"
+        "value": "42"
       }
     ]
   },

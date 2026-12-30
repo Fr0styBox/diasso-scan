@@ -111,5 +111,8 @@ func classifyBare(s string) (string, bool) {
 	if fam := catalogModels[s]; fam != "" {
 		return fam, true
 	}
+	if fam := stoppingModels[s]; fam != "" {
+		return fam, true
+	}
 	return "", false
 }

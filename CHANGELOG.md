@@ -4,6 +4,12 @@ All notable changes to Diasso Scan, called ai-inventory before v0.4.0. Versions 
 
 ## Unreleased
 
+## v0.5.37 (2026-12-30)
+
+- `gpt-realtime`, `gpt-audio` and their mini versions stop on 2027-01-20, and the scan tells you now. We missed those, and also Sora, Veo, Imagen and a few older OpenAI and Google models.
+- LangChain's `OpenAI()` uses `gpt-3.5-turbo-instruct` if you don't name a model, and OpenAI stopped that one on 2026-09-28. The scan says so now, if you import it from `langchain_openai`.
+- Stop dates for Mistral models are in now. The first one is close: `codestral-latest` stops on 2026-12-31, and Mistral's table has no replacement for it.
+
 ## v0.5.36 (2026-12-30)
 
 - The terminal output now shows a file and line for each vendor. So you know where to look first.

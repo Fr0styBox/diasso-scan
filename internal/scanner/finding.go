@@ -34,6 +34,7 @@ type Finding struct {
 	liteRoute bool     // model: a LiteLLM "provider/model" id in a repo that imports LiteLLM, which sends to that provider
 	text      bool     // model: inside a longer string or under a placeholder / example key (help text)
 	lcRoute   bool     // model: a LangChain "provider:model" id in a repo that calls init_chat_model, which sends to that provider
+	lcDefault bool     // model: not in the code, the default of LangChain's OpenAI() called without a model
 	pydRoute  bool     // model: a Pydantic AI "provider:model" id in a repo that imports pydantic_ai, which sends to that provider (#40)
 	msRoute   bool     // model: a Mastra model-router "provider/model" id in a repo that imports @mastra/core (#67)
 	site      bool     // host: a vendor's login, console or docs host (auth.openai.com), not its API

@@ -349,6 +349,7 @@ func (r *resolver) place(f *Finding) bool {
 	switch f.Kind {
 	case "model":
 		r.placeModel(f)
+		return !f.lcDefault || f.Provider == "openai"
 	case "call":
 		r.placeCall(f)
 	case "region":

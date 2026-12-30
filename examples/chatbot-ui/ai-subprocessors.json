@@ -6,8 +6,8 @@
   "files_scanned": 295,
   "code_files_analysed": 259,
   "files_skipped_by_type": 19,
-  "tool_version": "v0.5.36",
-  "rules_version": 41,
+  "tool_version": "v0.5.37",
+  "rules_version": 42,
   "providers": [
     {
       "id": "anthropic",
@@ -34,7 +34,7 @@
           "date": "2026-04-20",
           "replacement": "claude-haiku-4-5-20251001",
           "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
-          "text": "Anthropic stopped serving claude-3-haiku-20240307 on the Claude API on 2026-04-20. Anthropic names claude-haiku-4-5-20251001 as the replacement. Source: https://platform.claude.com/docs/en/about-claude/model-deprecations (read 2026-12-29)."
+          "text": "Anthropic stopped serving claude-3-haiku-20240307 on the Claude API on 2026-04-20. Anthropic names claude-haiku-4-5-20251001 as the replacement. Source: https://platform.claude.com/docs/en/about-claude/model-deprecations (read 2026-12-30)."
         },
         {
           "models": [
@@ -43,7 +43,7 @@
           "date": "2026-01-05",
           "replacement": "claude-opus-4-8",
           "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
-          "text": "Anthropic stopped serving claude-3-opus-20240229 on the Claude API on 2026-01-05. Anthropic names claude-opus-4-8 as the replacement. Source: https://platform.claude.com/docs/en/about-claude/model-deprecations (read 2026-12-29)."
+          "text": "Anthropic stopped serving claude-3-opus-20240229 on the Claude API on 2026-01-05. Anthropic names claude-opus-4-8 as the replacement. Source: https://platform.claude.com/docs/en/about-claude/model-deprecations (read 2026-12-30)."
         },
         {
           "models": [
@@ -52,7 +52,7 @@
           "date": "2025-10-28",
           "replacement": "claude-sonnet-5-5",
           "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
-          "text": "Anthropic stopped serving claude-3-5-sonnet-20240620 on the Claude API on 2025-10-28. Anthropic names claude-sonnet-5-5 as the replacement. Source: https://platform.claude.com/docs/en/about-claude/model-deprecations (read 2026-12-29)."
+          "text": "Anthropic stopped serving claude-3-5-sonnet-20240620 on the Claude API on 2025-10-28. Anthropic names claude-sonnet-5-5 as the replacement. Source: https://platform.claude.com/docs/en/about-claude/model-deprecations (read 2026-12-30)."
         },
         {
           "models": [
@@ -61,7 +61,7 @@
           "date": "2025-07-21",
           "replacement": "claude-opus-4-8",
           "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
-          "text": "Anthropic stopped serving claude-2.1 on the Claude API on 2025-07-21. Anthropic names claude-opus-4-8 as the replacement. Source: https://platform.claude.com/docs/en/about-claude/model-deprecations (read 2026-12-29)."
+          "text": "Anthropic stopped serving claude-2.1 on the Claude API on 2025-07-21. Anthropic names claude-opus-4-8 as the replacement. Source: https://platform.claude.com/docs/en/about-claude/model-deprecations (read 2026-12-30)."
         },
         {
           "models": [
@@ -70,7 +70,7 @@
           "date": "2025-07-21",
           "replacement": "claude-sonnet-5-5",
           "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
-          "text": "Anthropic stopped serving claude-3-sonnet-20240229 on the Claude API on 2025-07-21. Anthropic names claude-sonnet-5-5 as the replacement. Source: https://platform.claude.com/docs/en/about-claude/model-deprecations (read 2026-12-29)."
+          "text": "Anthropic stopped serving claude-3-sonnet-20240229 on the Claude API on 2025-07-21. Anthropic names claude-sonnet-5-5 as the replacement. Source: https://platform.claude.com/docs/en/about-claude/model-deprecations (read 2026-12-30)."
         },
         {
           "models": [
@@ -79,7 +79,7 @@
           "date": "2024-11-06",
           "replacement": "claude-haiku-4-5-20251001",
           "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
-          "text": "Anthropic stopped serving claude-instant-1.2 on the Claude API on 2024-11-06. Anthropic names claude-haiku-4-5-20251001 as the replacement. Source: https://platform.claude.com/docs/en/about-claude/model-deprecations (read 2026-12-29)."
+          "text": "Anthropic stopped serving claude-instant-1.2 on the Claude API on 2024-11-06. Anthropic names claude-haiku-4-5-20251001 as the replacement. Source: https://platform.claude.com/docs/en/about-claude/model-deprecations (read 2026-12-30)."
         }
       ],
       "regions": [],
@@ -218,6 +218,17 @@
         "mistral-small-latest",
         "mistral-tiny"
       ],
+      "model_shutdowns": [
+        {
+          "models": [
+            "mistral-medium-latest"
+          ],
+          "date": "2027-04-30",
+          "replacement": "Mistral Large 4",
+          "source": "https://docs.mistral.ai/models",
+          "text": "Mistral stops serving mistral-medium-latest on the Mistral API on 2027-04-30. Mistral names Mistral Large 4 as the replacement. Old calls may go to that one. Source: https://docs.mistral.ai/models (read 2026-12-30)."
+        }
+      ],
       "regions": [],
       "endpoints": [
         "api.mistral.ai"
@@ -270,7 +281,7 @@
           "date": "2027-01-14",
           "replacement": "gpt-6-luna",
           "source": "https://developers.openai.com/api/docs/deprecations",
-          "text": "OpenAI stops serving gpt-4o on the OpenAI API on 2027-01-14. OpenAI names gpt-6-luna as the replacement. Source: https://developers.openai.com/api/docs/deprecations (read 2026-12-29)."
+          "text": "OpenAI stops serving gpt-4o on the OpenAI API on 2027-01-14. OpenAI names gpt-6-luna as the replacement. Source: https://developers.openai.com/api/docs/deprecations (read 2026-12-30)."
         },
         {
           "models": [
@@ -279,7 +290,7 @@
           "date": "2026-10-23",
           "replacement": "gpt-5.6-terra",
           "source": "https://developers.openai.com/api/docs/deprecations",
-          "text": "OpenAI stopped serving gpt-3.5-turbo on the OpenAI API on 2026-10-23. OpenAI names gpt-5.6-terra as the replacement. Source: https://developers.openai.com/api/docs/deprecations (read 2026-12-29)."
+          "text": "OpenAI stopped serving gpt-3.5-turbo on the OpenAI API on 2026-10-23. OpenAI names gpt-5.6-terra as the replacement. Source: https://developers.openai.com/api/docs/deprecations (read 2026-12-30)."
         },
         {
           "models": [
@@ -289,7 +300,7 @@
           "date": "2026-10-23",
           "replacement": "gpt-5.6-sol",
           "source": "https://developers.openai.com/api/docs/deprecations",
-          "text": "OpenAI stopped serving gpt-4, gpt-4-1106-preview on the OpenAI API on 2026-10-23. OpenAI names gpt-5.6-sol as the replacement. Source: https://developers.openai.com/api/docs/deprecations (read 2026-12-29)."
+          "text": "OpenAI stopped serving gpt-4, gpt-4-1106-preview on the OpenAI API on 2026-10-23. OpenAI names gpt-5.6-sol as the replacement. Source: https://developers.openai.com/api/docs/deprecations (read 2026-12-30)."
         },
         {
           "models": [
@@ -298,7 +309,7 @@
           "date": "2026-09-28",
           "replacement": "gpt-5.6-terra",
           "source": "https://developers.openai.com/api/docs/deprecations",
-          "text": "OpenAI stopped serving gpt-3.5-turbo-1106 on the OpenAI API on 2026-09-28. OpenAI names gpt-5.6-terra as the replacement. Source: https://developers.openai.com/api/docs/deprecations (read 2026-12-29)."
+          "text": "OpenAI stopped serving gpt-3.5-turbo-1106 on the OpenAI API on 2026-09-28. OpenAI names gpt-5.6-terra as the replacement. Source: https://developers.openai.com/api/docs/deprecations (read 2026-12-30)."
         },
         {
           "models": [
@@ -306,7 +317,7 @@
           ],
           "date": "2026-03-26",
           "source": "https://developers.openai.com/api/docs/deprecations",
-          "text": "OpenAI stopped serving gpt-4-turbo-preview on the OpenAI API on 2026-03-26. Source: https://developers.openai.com/api/docs/deprecations (read 2026-12-29)."
+          "text": "OpenAI stopped serving gpt-4-turbo-preview on the OpenAI API on 2026-03-26. Source: https://developers.openai.com/api/docs/deprecations (read 2026-12-30)."
         },
         {
           "models": [
@@ -314,7 +325,7 @@
           ],
           "date": "2024-12-06",
           "source": "https://developers.openai.com/api/docs/deprecations",
-          "text": "OpenAI stopped serving gpt-4-vision-preview on the OpenAI API on 2024-12-06. Source: https://developers.openai.com/api/docs/deprecations (read 2026-12-29)."
+          "text": "OpenAI stopped serving gpt-4-vision-preview on the OpenAI API on 2024-12-06. Source: https://developers.openai.com/api/docs/deprecations (read 2026-12-30)."
         }
       ],
       "regions": [],

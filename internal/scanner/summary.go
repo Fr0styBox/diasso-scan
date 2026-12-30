@@ -4,6 +4,7 @@ import (
 	"regexp"
 	"slices"
 	"sort"
+	"strconv"
 	"strings"
 )
 
@@ -93,6 +94,9 @@ func summarize(fs []Finding) []Provider {
 		}
 		if f.Kind == "model" {
 			p.Models = addU(p.Models, f.Match)
+			if f.lcDefault && !strings.Contains(p.Note, lcOpenAIModel) {
+				p.Note = strings.TrimSpace(p.Note + " LangChain's OpenAI() is called without a model at " + f.File + ":" + strconv.Itoa(f.Line) + ". It uses its default there, " + lcOpenAIModel + ".")
+			}
 		}
 		if f.Model != "" && f.Kind == "call" {
 			p.Models = addU(p.Models, f.Model)
