@@ -337,6 +337,7 @@ var providers = []provider{
 	{ID: "kagi", Name: "Kagi Search API", Kind: "web", Go: []string{"github.com/kagisearch/kagi-openapi-golang"}, Py: []string{"kagiapi"}, Env: []string{"KAGI_API_KEY"}, Hosts: []string{`kagi\.com`}},
 	{ID: "linkup", Name: "Linkup (search API)", Kind: "web", Py: []string{"linkup", "langchain_linkup", "llama_index.tools.linkup_research"}, Pip: []string{"linkup-sdk"}, NPM: []string{"linkup-sdk", "linkup-ai-sdk"},
 		Env: []string{"LINKUP_API_KEY"}, Hosts: []string{`api\.linkup\.so`}},
+	{ID: "steel", Name: "Steel", Kind: "web", Py: []string{"steel"}, Pip: []string{"steel-sdk"}, NPM: []string{"steel-sdk"}, Env: []string{"STEEL_API_KEY"}, Hosts: []string{`api\.steel\.dev`}},
 	{ID: "browserbase", Name: "Browserbase", Kind: "web", NPM: []string{"@browserbasehq/sdk"}, Py: []string{"browserbase"}, Env: []string{"BROWSERBASE_API_KEY"}, Hosts: []string{`api\.browserbase\.com`, `connect\.browserbase\.com`}},
 	{ID: "parallel", Name: "Parallel (web search API)", Kind: "web", Pip: []string{"parallel-web"}, Py: []string{"langchain_parallel"}, NPM: []string{"@ai-sdk/parallel", "parallel-web", "@parallel-web/ai-sdk-tools", "@parallel-web/langchain"}, Env: []string{"PARALLEL_API_KEY"}, Hosts: []string{`(?:api|mcp)\.parallel\.ai`}},
 	{ID: "you", Name: "You.com Search API", Kind: "web", NPM: []string{"@youdotcom-oss/ai-sdk-plugin"}, Py: []string{"youdotcom", "llama_index.retrievers.you"}, Env: []string{"YDC_API_KEY"}, Hosts: []string{`(?:api\.)?ydc-index\.io`, `(?:chat-)?api\.you\.com`},
