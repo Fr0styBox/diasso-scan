@@ -4,6 +4,12 @@ All notable changes to Diasso Scan, called ai-inventory before v0.4.0. Versions 
 
 ## Unreleased
 
+## v0.5.38 (2026-12-30)
+
+- New vendors: Composio (@9jaDevo, #126), Google Cloud Text-to-Speech and DigitalOcean Inference (@crypto09killer, #130 and #131), Azure Translator (@Phoenix0531-sudo, #132), Speechmatics (@namanraii, #133), Databricks model serving, Retell AI and Vapi (@binaryguru101, #137, #139 and #140).
+- OpenRouter's own SDKs count as a call now, and so does DeepInfra's npm package. Both are from @binaryguru101 (#135, #136).
+- In Rust we missed a dependency that has its own table in `Cargo.toml`, like `[dependencies.async-openai]`. @xmacg198620 fixed it (#134).
+
 ## v0.5.37 (2026-12-30)
 
 - `gpt-realtime`, `gpt-audio` and their mini versions stop on 2027-01-20, and the scan tells you now. We missed those, and also Sora, Veo, Imagen and a few older OpenAI and Google models.

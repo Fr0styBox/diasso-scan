@@ -10,8 +10,8 @@
   "truncated": [
     "scripts/pattern_descriptions/pattern_extracts.json: skipped, data file larger than 256 KB"
   ],
-  "tool_version": "v0.5.37",
-  "rules_version": 42,
+  "tool_version": "v0.5.38",
+  "rules_version": 43,
   "providers": [
     {
       "id": "aimlapi",
@@ -287,6 +287,27 @@
         "internal/server/configuration.go"
       ],
       "evidence_count": 3
+    },
+    {
+      "id": "digitalocean-inference",
+      "name": "DigitalOcean Inference",
+      "kind": "llm",
+      "subprocessor": true,
+      "tier": "called-in-code",
+      "purposes": [
+        "LLM API (purpose not determined from code)"
+      ],
+      "models": [],
+      "regions": [],
+      "endpoints": [
+        "inference.do-ai.run"
+      ],
+      "data_categories": [],
+      "flags": [],
+      "files": [
+        "internal/plugins/ai/digitalocean/digitalocean.go"
+      ],
+      "evidence_count": 1
     },
     {
       "id": "edenai",
@@ -1054,28 +1075,6 @@
         "internal/plugins/ai/openai_compatible/providers_config.go"
       ],
       "evidence_count": 2
-    },
-    {
-      "id": "endpoint:inference.do-ai.run",
-      "name": "DigitalOcean (inference.do-ai.run, named from the models.dev catalog)",
-      "kind": "llm",
-      "subprocessor": false,
-      "tier": "unlisted-endpoint",
-      "note": "An AI client is pointed at this host. The scanner's own table does not list it; the public models.dev catalog names its operator as DigitalOcean. Confirm the company.",
-      "purposes": [
-        "LLM API (purpose not determined from code)"
-      ],
-      "models": [],
-      "regions": [],
-      "endpoints": [
-        "inference.do-ai.run"
-      ],
-      "data_categories": [],
-      "flags": [],
-      "files": [
-        "internal/plugins/ai/digitalocean/digitalocean.go"
-      ],
-      "evidence_count": 1
     },
     {
       "id": "endpoint:api.empiriolabs.ai",
@@ -3075,7 +3074,7 @@
     {
       "file": "internal/plugins/ai/digitalocean/digitalocean.go",
       "line": 19,
-      "provider": "endpoint:inference.do-ai.run",
+      "provider": "digitalocean-inference",
       "kind": "endpoint",
       "match": "inference.do-ai.run"
     },
