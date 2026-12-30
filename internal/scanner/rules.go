@@ -294,6 +294,7 @@ var providers = []provider{
 		Env: []string{"WRITER_API_KEY"}, Hosts: []string{`api\.writer\.com`}},
 	{ID: "sarvam", Name: "Sarvam AI", Kind: "llm", Py: []string{"sarvamai"}, NPM: []string{"sarvamai"},
 		Hosts: []string{`api\.sarvam\.ai`}, Calls: []string{`\b(?:Async)?SarvamAI(?:Client)?\(`}},
+	{ID: "retell", Name: "Retell AI", Kind: "llm", Py: []string{"retell"}, Pip: []string{"retell-sdk"}, NPM: []string{"retell-sdk"}, Env: []string{"RETELL_API_KEY"}, Hosts: []string{`api\.retellai\.com`}},
 	{ID: "elevenlabs", Name: "ElevenLabs", Kind: "llm", Go: []string{"github.com/elevenlabs/elevenlabs-go"}, Py: []string{"elevenlabs", "llama_index.tools.elevenlabs"}, NPM: []string{"elevenlabs", "@elevenlabs/elevenlabs-js", "@ai-sdk/elevenlabs", "@elevenlabs/client"},
 		Env: []string{"ELEVENLABS_API_KEY", "ELEVEN_API_KEY"}, Hosts: []string{`api\.(?:(eu|us)\.residency\.)?elevenlabs\.io`}, Calls: []string{`\b(?:Async)?ElevenLabs\(`}},
 	// Web search and page-reading APIs an AI feature calls as tools: they receive
